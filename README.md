@@ -122,7 +122,7 @@ The `Deploy Wii U browser shell to GitHub Pages` workflow publishes a static
 shell when changes are pushed to `master`. The Pages artifact does not include
 the Python API bridge, so its Games and Search screens explain that live data
 requires the server described above. GitHub Pages is static hosting; it cannot
-run `web/server.py`.
+run `web/server.py`. Once deployment completes, visit the [Wii U browser shell](https://testerthegamerxd.github.io/Roblox-2016-Xbox-Client-Port/).
 
 ## Install
 
