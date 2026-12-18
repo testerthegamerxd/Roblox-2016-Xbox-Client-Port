@@ -90,6 +90,40 @@ cargo build --release
 
 During development, `cargo run --release` starts the same build.
 
+## Wii U browser edition
+
+The `web/` directory contains a separate, lightweight browser shell. It uses
+plain JavaScript and a small Python standard-library server to fetch public
+Roblox game categories, search results, experience details, and thumbnails.
+The server is the same-origin bridge for Roblox's APIs and image CDN, avoiding
+direct cross-origin requests from the Wii U browser.
+
+On a computer on the same network as the Wii U, run:
+
+```bash
+python3 web/server.py --host 0.0.0.0 --port 8080
+```
+
+Find that computer's LAN IP address, then open `http://<computer-ip>:8080/` in
+the Wii U Internet Browser. Allow the port through the computer's firewall if
+needed. The server binds to localhost by default; `0.0.0.0` is required for
+other devices on the network to connect.
+
+This is a read-only, unauthenticated public-catalog client. It does not sign in
+to Roblox, access account-specific data, or run Roblox experiences; the Wii U
+browser cannot launch Sober or the Roblox game client. Do not expose this
+development server to the public internet. The frontend avoids newer browser
+features such as WebAssembly and `fetch`, but has not yet been verified on
+physical Wii U hardware.
+
+### GitHub Pages
+
+The `Deploy Wii U browser shell to GitHub Pages` workflow publishes a static
+shell when changes are pushed to `master`. The Pages artifact does not include
+the Python API bridge, so its Games and Search screens explain that live data
+requires the server described above. GitHub Pages is static hosting; it cannot
+run `web/server.py`.
+
 ## Install
 
 `install.sh` installs the app for the current user without root:
@@ -195,6 +229,9 @@ screenshots/         README screenshots
 packaging/           desktop entry and icons
 ```
 
+`web/` contains the separate browser client, its read-only API bridge, and
+focused backend tests.
+
 ## Screenshots
 
 | Games | Search |
@@ -217,6 +254,7 @@ packaging/           desktop entry and icons
 
 ```bash
 cargo test
+PYTHONPATH=web python3 -m unittest web.test_server
 ```
 
 The unit tests cover launch URI construction, including private server access codes, join marker matching, wrong-place rejection, crash detection, the Continue row parser, play history, the asset overlay backup and restore, Sober config editing, the classic cursor styles, number formatting, the in-memory audio loop, including loop-point detection and loudness on the bundled theme, the hiss filter, gain ramps and effect tail fades, and the scroller used by the Games columns and the category carousel.

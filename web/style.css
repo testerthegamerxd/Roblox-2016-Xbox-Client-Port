@@ -1,0 +1,439 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #101a22;
+  color: #f5f8fa;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #101a22;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a,
+input {
+  outline-color: #54c7ef;
+}
+
+button {
+  cursor: pointer;
+}
+
+.shell {
+  min-height: 100vh;
+  background: linear-gradient(140deg, #19313e 0, #101a22 48%, #17232c 100%);
+}
+
+.topbar {
+  height: 82px;
+  padding: 0 5%;
+  background: rgba(5, 12, 17, 0.9);
+  border-bottom: 1px solid #284451;
+  white-space: nowrap;
+}
+
+.brand {
+  display: inline-block;
+  margin-right: 56px;
+  color: #fff;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  line-height: 82px;
+  text-decoration: none;
+  vertical-align: top;
+}
+
+.brand span {
+  color: #4fc4ec;
+  font-size: 15px;
+}
+
+nav {
+  display: inline-block;
+  height: 82px;
+  vertical-align: top;
+}
+
+.nav-button,
+.quiet-button {
+  height: 82px;
+  padding: 0 19px;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  background: transparent;
+  color: #adbec6;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.nav-button.active,
+.nav-button:focus,
+.nav-button:hover {
+  border-bottom-color: #51c7ef;
+  color: #fff;
+}
+
+.account {
+  float: right;
+  padding-top: 25px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: right;
+}
+
+.account span {
+  display: block;
+  padding-top: 5px;
+  color: #8299a4;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+main {
+  width: 90%;
+  max-width: 1320px;
+  min-height: 590px;
+  margin: 0 auto;
+  padding: 52px 0 40px;
+}
+
+.screen.hidden {
+  display: none;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: #59c7ea;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+h1 {
+  margin: 0 0 15px;
+  font-size: 38px;
+  font-weight: normal;
+}
+
+.intro {
+  max-width: 580px;
+  margin: 0 0 30px;
+  color: #b6c4ca;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.primary-button {
+  min-height: 48px;
+  padding: 0 25px;
+  border: 0;
+  background: #43b9e2;
+  color: #07151b;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.primary-button:focus,
+.primary-button:hover {
+  background: #7bdafa;
+}
+
+.notice {
+  margin-top: 95px;
+  color: #82959e;
+  font-size: 13px;
+}
+
+.section-heading {
+  min-height: 80px;
+}
+
+.section-heading h1 {
+  display: inline-block;
+  font-size: 32px;
+}
+
+.quiet-button {
+  height: 42px;
+  padding: 0 16px;
+  border: 1px solid #54717e;
+  color: #d7e4e9;
+  font-size: 12px;
+}
+
+.quiet-button:hover,
+.quiet-button:focus {
+  border-color: #53c6ed;
+  color: #fff;
+}
+
+#games-search {
+  float: right;
+  margin-top: 5px;
+}
+
+.categories {
+  overflow: hidden;
+  margin: 8px 0 24px;
+  white-space: nowrap;
+}
+
+.category-button {
+  display: inline-block;
+  min-height: 38px;
+  margin: 0 8px 8px 0;
+  padding: 0 15px;
+  border: 1px solid #39515c;
+  background: #1b2b34;
+  color: #aebfc6;
+  font-size: 13px;
+}
+
+.category-button.active,
+.category-button:focus,
+.category-button:hover {
+  border-color: #54c7ef;
+  background: #284555;
+  color: #fff;
+}
+
+.game-grid {
+  margin: 0 -7px;
+  font-size: 0;
+}
+
+.game-card {
+  display: inline-block;
+  width: 19%;
+  min-width: 155px;
+  margin: 0 0.5% 22px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #314953;
+  background: #172730;
+  color: #f4f7f8;
+  text-align: left;
+  vertical-align: top;
+}
+
+.game-card:hover,
+.game-card:focus {
+  border-color: #55c8ef;
+  background: #203944;
+}
+
+.game-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 120px;
+  background: #28424e;
+  object-fit: cover;
+}
+
+.game-image-placeholder {
+  height: 150px;
+  padding: 55px 8px 0;
+  background: linear-gradient(135deg, #284b5b, #1d313a);
+  color: #9fb6bf;
+  font-size: 12px;
+  text-align: center;
+}
+
+.game-name {
+  display: block;
+  height: 44px;
+  padding: 12px 12px 0;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: bold;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.game-meta {
+  display: block;
+  min-height: 34px;
+  padding: 4px 12px 10px;
+  color: #94aab3;
+  font-size: 12px;
+}
+
+.status {
+  min-height: 25px;
+  margin: 0 0 10px;
+  color: #a9bac1;
+  font-size: 14px;
+}
+
+.status.error {
+  color: #ffb6a8;
+}
+
+.search-form {
+  max-width: 700px;
+  margin: 28px 0 24px;
+}
+
+.search-form input {
+  width: 70%;
+  height: 48px;
+  margin-right: 1%;
+  padding: 0 14px;
+  border: 1px solid #4b6874;
+  background: #14242d;
+  color: #fff;
+  font-size: 16px;
+}
+
+.search-form input:focus {
+  border-color: #55c8ef;
+}
+
+.back-button {
+  margin: -20px 0 22px;
+}
+
+.details-layout {
+  overflow: hidden;
+  padding: 18px;
+  background: rgba(10, 20, 26, 0.7);
+}
+
+.details-art {
+  float: left;
+  width: 36%;
+  max-width: 420px;
+  margin: 0 26px 18px 0;
+}
+
+.details-art img {
+  display: block;
+  width: 100%;
+}
+
+.details-copy {
+  overflow: hidden;
+}
+
+.details-copy h1 {
+  font-size: 32px;
+}
+
+.details-copy p {
+  color: #bdcbd0;
+  font-size: 15px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.details-stats {
+  margin-top: 22px;
+  color: #9fbdc7;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.details-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 13px 18px;
+  background: #43b9e2;
+  color: #07151b;
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+footer {
+  padding: 18px 5%;
+  border-top: 1px solid #263d47;
+  color: #7e929b;
+  font-size: 12px;
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .brand {
+    margin-right: 15px;
+  }
+
+  .nav-button {
+    padding: 0 10px;
+  }
+
+  .account {
+    display: none;
+  }
+
+  .game-card {
+    width: 31%;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    height: auto;
+    padding: 0 4%;
+  }
+
+  .brand {
+    display: block;
+    height: 55px;
+    line-height: 55px;
+  }
+
+  nav {
+    display: block;
+    height: 48px;
+  }
+
+  .nav-button {
+    height: 48px;
+  }
+
+  main {
+    width: 92%;
+    padding-top: 35px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  .game-card {
+    width: 47%;
+  }
+
+  .details-art {
+    float: none;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 18px;
+  }
+}
